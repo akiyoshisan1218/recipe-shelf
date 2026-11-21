@@ -1,0 +1,18 @@
+{
+  "type": "product",
+  "style": "cards",
+  "mood": "yasashii",
+  "image": "samples/m06_bouquet.png",
+  "colors": { "bg": "#dbdbdf", "ink": "#3b2610", "accent": "#da8194" },
+  "hook": "ご予約\nうけたまわります",
+  "title": "季節のブーケ",
+  "points": [ { "label": "", "value": "3,300円" } ],
+  "name": "オトアソブ生花店",
+  "cta": "",
+  "subject": { "x": 0.044, "y": 0.125, "w": 0.952, "h": 0.721 },
+  "details": [
+    { "x": 0.186, "y": 0.228, "w": 0.293, "h": 0.195 },
+    { "x": 0.352, "y": 0.615, "w": 0.293, "h": 0.195 },
+    { "x": 0.469, "y": 0.293, "w": 0.293, "h": 0.208 }
+  ]
+}

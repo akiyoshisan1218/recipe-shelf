@@ -1,0 +1,16 @@
+{
+  "type": "product",
+  "style": "bigtype",
+  "mood": "genki",
+  "image": "samples/m05_ramen.png",
+  "colors": { "bg": "#d2d4cf", "ink": "#59433e", "accent": "#c35d03" },
+  "hook": "冬限定", "title": "味噌バターコーン",
+  "points": [ { "label": "", "value": "950円" }, { "label": "", "value": "11時から" } ],
+  "name": "麺処オトアソブ", "cta": "",
+  "subject": { "x": 0.098, "y": 0.329, "w": 0.781, "h": 0.371 },
+  "details": [
+    { "x": 0.610, "y": 0.487, "w": 0.218, "h": 0.133 },
+    { "x": 0.176, "y": 0.501, "w": 0.283, "h": 0.133 },
+    { "x": 0.576, "y": 0.381, "w": 0.264, "h": 0.104 }
+  ]
+}

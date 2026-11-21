@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像1枚で、広告動画。</title>
+<meta name="description" content="写真やチラシを1枚わたすだけで、SNS用の縦の広告動画ができます。動きはコードで描くので、動画を作るAIは使いません。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shelf/shelf.css">
+</head>
+<body>
+<a class="skip" href="#shelf">見本へ進む</a>
+
+<header class="hero wrap">
+  <div class="hero-text">
+    <p class="kicker">SNS用の縦の広告動画のレシピ</p>
+    <h1>画像1枚で、<br>広告動画。</h1>
+    <p class="lead">写真やチラシを1枚わたすだけ。<br>動きはコードで描くので、動画を作るAIは使いません。</p>
+    <p class="lead-count">飲食・美容・お店・教室など、<span data-count>12</span>の業種の見本を並べました。</p>
+  </div>
+  <figure class="guide">
+    <picture>
+      <source srcset="shelf/media/otoasobu.webp" type="image/webp">
+      <img src="shelf/media/otoasobu.png" width="600" height="1031" alt="案内役のキャラクター。虹色の服のピエロが、両手を広げて笑っている">
+    </picture>
+    <figcaption class="bubble">下の動画は、<span class="ph">ぜんぶ画像1枚から</span><span class="ph">作りました。</span></figcaption>
+  </figure>
+  <ul class="reel" id="reel" aria-label="見本の動画"></ul>
+  <p class="swipe-hint" aria-hidden="true">横にスワイプできます</p>
+</header>
+
+<main>
+  <section class="shelf wrap" id="shelf" aria-labelledby="shelf-h">
+    <h2 id="shelf-h">わたした物と、できた動画</h2>
+    <p class="section-lead">わたしたのは、画像1枚と短い一言だけです。<br>同じ道具で、画面のデザインもAIが選びます。<br>動画をタップすると、音つきで見られます。</p>
+    <div class="filters" id="filters" role="group" aria-label="業種でしぼりこむ"></div>
+    <p class="shelf-count" id="shelf-count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <noscript><p class="small">見本の動画を見るには、JavaScript を有効にしてください。</p></noscript>
+  </section>
+
+  <section class="try wrap" id="try" aria-labelledby="try-h">
+    <div class="panel panel-key">
+      <h2 id="try-h">自分の画像で、試してみる</h2>
+      <p>アプリの追加も登録もいりません。<br>画像はあなたの端末の中だけで動き、どこにも送られません。</p>
+      <a class="btn btn-big" data-try="" href="#try">自分の画像で試してみる</a>
+      <p class="small">試すページでは、文字は自分で打ちこみます。できた動画は、効果音つきで保存できます。</p>
+    </div>
+  </section>
+
+  <section class="recipe wrap" id="recipe" aria-labelledby="recipe-h">
+    <h2 id="recipe-h">AIに任せる</h2>
+    <p class="section-lead">上の見本は、この「レシピ」を読んだAIが作りました。<br>AIが画像を読んで、文字と見せ場と色を決めます。</p>
+    <ol class="steps">
+      <li class="step">
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <h3>レシピを受け取る</h3>
+          <p>手順書と、動きを描くコードのひとそろいです。GitHubからもらえます。</p>
+          <a class="btn btn-line" id="recipe-link" href="#recipe" aria-disabled="true">レシピを受け取る<span class="soon">準備中</span></a>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <h3>自分のAIに読ませる</h3>
+          <p>パソコンの中のファイルを読み書きできるAIに、受け取ったフォルダを開いてもらいます。</p>
+          <p class="small">動かすには、パソコンに無料の道具（Node.js など）が要ります。要る物はレシピに書いてあります。</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num" aria-hidden="true">3</span>
+        <div>
+          <h3>画像を1枚わたして、一言たのむ</h3>
+          <p>写真なら、商品の名前や値段など、動画に入れたい言葉を添えます。たのむ一言は、たとえばこうです。</p>
+          <div class="copybox">
+            <p class="copy-text" id="ask">RECIPE.md を読んで、その手順で動画を作ってください。画像は cake.png です。添える言葉は「新作のいちごショート、580円。土日限定。オトアソブ珈琲店」です。</p>
+            <button class="btn btn-copy" type="button" data-copy="ask">コピーする</button>
+            <p class="copy-done" role="status" aria-live="polite"></p>
+          </div>
+          <p>AIが動画を書き出して、できあがりを自分の目で点検してから渡してくれます。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="promise wrap" aria-labelledby="promise-h">
+    <div class="panel">
+      <h2 id="promise-h">書いていない値段や日付は、作りません。</h2>
+      <ul class="checks">
+        <li><strong>チラシは</strong>、書いてある文字をそのまま写します。</li>
+        <li><strong>写真は</strong>、添えた一言からだけ文字を取ります。</li>
+        <li><strong>足りない物は</strong>、「入れなかった物」としてお知らせします。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-h">
+    <h2 id="how-h">動きはぜんぶ、コードで描いています。</h2>
+    <div class="how-grid">
+      <div class="how-item">
+        <h3>追加の料金がかかりません</h3>
+        <p>動画を作るAIを使わないので、そのための利用料がいりません。</p>
+      </div>
+      <div class="how-item">
+        <h3>文字が崩れません</h3>
+        <p>字は書体のまま描くので、にじんだり形が変わったりしません。</p>
+      </div>
+    </div>
+    <p class="maker">作った人は、オトアソブです。この道具そのものも、AIと一緒に作りました。</p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>見本の店は、作った人の屋号を付けた架空の店です（ワークショップのチラシの催しだけは実在し、作った人が共同主催しています）。見本の画像は、画像を作るAIで用意しました。</p>
+  <p><a href="lib/fonts/README.md">書体とライセンスの表記</a></p>
+</footer>
+
+<script src="shelf/config.js"></script>
+<script src="shelf/media/manifest.js"></script>
+<script src="shelf/shelf.js"></script>
+</body>
+</html>

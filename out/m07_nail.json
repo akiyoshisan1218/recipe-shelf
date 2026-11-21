@@ -1,0 +1,16 @@
+{
+  "type": "product",
+  "style": "reveal",
+  "mood": "yasashii",
+  "image": "samples/m07_nail.png",
+  "colors": { "bg": "#d3ceca", "ink": "#4d2315", "accent": "#a87b5d" },
+  "hook": "冬の新デザイン", "title": "フレンチネイル",
+  "points": [ { "label": "", "value": "6,600円" } ],
+  "name": "ネイルサロン オトアソブ", "cta": "",
+  "subject": { "x": 0.239, "y": 0.391, "w": 0.708, "h": 0.505 },
+  "details": [
+    { "x": 0.718, "y": 0.671, "w": 0.176, "h": 0.133 },
+    { "x": 0.205, "y": 0.635, "w": 0.181, "h": 0.130 },
+    { "x": 0.435, "y": 0.745, "w": 0.181, "h": 0.130 }
+  ]
+}

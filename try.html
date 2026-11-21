@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分の画像で試す｜画像1枚で、広告動画。</title>
+<meta name="description" content="画像を1枚入れると、その場でSNS用の縦の広告動画になります。画像はあなたの端末の中だけで動き、どこにも送られません。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shelf/shelf.css">
+<link rel="stylesheet" href="shelf/try.css">
+</head>
+<body class="t-page">
+<a class="skip" href="#s-image">画像を入れる所へ進む</a>
+
+<nav class="t-top wrap" aria-label="ページの移動">
+  <a class="t-back" href="index.html#shelf"><span aria-hidden="true">←</span> 見本にもどる</a>
+</nav>
+
+<header class="t-intro wrap">
+  <div class="t-intro-text">
+    <h1 class="t-h1">自分の画像で、<br>試してみる</h1>
+    <p class="t-lead">画像はあなたの端末の中だけで動き、どこにも送られません。</p>
+  </div>
+  <figure class="guide t-guide">
+    <picture>
+      <source srcset="shelf/media/otoasobu.webp" type="image/webp">
+      <img src="shelf/media/otoasobu.png" width="600" height="1031" alt="案内役のキャラクター。虹色の服のピエロが、両手を広げて笑っている">
+    </picture>
+    <figcaption class="bubble">画像を1枚入れると、<span class="ph">すぐ動画になります。</span></figcaption>
+  </figure>
+</header>
+
+<main class="t-grid wrap">
+  <div class="t-col t-col-a">
+    <section class="t-card" id="s-kind" aria-labelledby="h-kind">
+      <h2 class="t-h2" id="h-kind"><span class="t-num" aria-hidden="true">1</span>画像の種類を選ぶ</h2>
+      <p class="t-tip t-sp-only">画面のデザイン（ゲーム画面風も）は、動画の下で選べます。</p>
+      <div class="t-kinds" id="kind" role="radiogroup" aria-labelledby="h-kind">
+        <button type="button" role="radio" data-k="notice" aria-checked="true"><span class="t-kind-name">告知の画像</span><span class="t-kind-desc">チラシ・バナーなど、文字の入った画像</span></button>
+        <button type="button" role="radio" data-k="product" aria-checked="false"><span class="t-kind-name">商品の写真</span><span class="t-kind-desc">文字の入っていない、商品の写真</span></button>
+        <button type="button" role="radio" data-k="shop" aria-checked="false"><span class="t-kind-name">お店の写真</span><span class="t-kind-desc">お店の外から撮った写真</span></button>
+      </div>
+    </section>
+
+    <section class="t-card" id="s-image" aria-labelledby="h-image">
+      <h2 class="t-h2" id="h-image"><span class="t-num" aria-hidden="true">2</span>画像を入れる</h2>
+      <label class="btn t-file">画像を選ぶ<input type="file" id="file" accept="image/*"></label>
+      <p class="t-tip t-pc-only">パソコンなら、画像をこの画面にドラッグしても入ります。</p>
+      <p class="t-sub" id="samples-h">見本の画像で試す</p>
+      <div class="t-samples" id="samples" role="group" aria-labelledby="samples-h"></div>
+      <p class="t-tip" id="kindNote"></p>
+    </section>
+  </div>
+
+  <section class="t-stage" id="stage" aria-labelledby="h-stage">
+    <h2 class="t-h2" id="h-stage"><span class="t-num" aria-hidden="true">3</span>動画を見る</h2>
+    <div class="t-screen" id="screen" data-fmt="9:16">
+      <canvas id="cv" width="1080" height="1920" role="img" aria-label="入れた画像から作った動画"></canvas>
+      <div class="t-empty" id="empty"><p>画像を入れると、<br>ここで動画が動きます。</p></div>
+      <div class="t-bar" aria-hidden="true"><span id="bar"></span></div>
+    </div>
+      <button type="button" class="t-play" id="play" hidden><span class="t-play-ico" aria-hidden="true"></span><span class="t-play-txt">とめる</span></button>
+    <p class="t-sub" id="mood-h">雰囲気</p>
+    <div class="t-moods" id="mood" role="radiogroup" aria-labelledby="mood-h">
+      <button type="button" role="radio" data-m="yasashii" aria-checked="true"><span class="t-mood-a t-f-maru" aria-hidden="true">あ</span><span class="t-mood-name">やさしい</span><span class="t-mood-desc">丸い字で、ふんわり</span></button>
+      <button type="button" role="radio" data-m="genki" aria-checked="false"><span class="t-mood-a t-f-gothic" aria-hidden="true">あ</span><span class="t-mood-name">元気</span><span class="t-mood-desc">太い字で、はずむ</span></button>
+      <button type="button" role="radio" data-m="joushitsu" aria-checked="false"><span class="t-mood-a t-f-mincho" aria-hidden="true">あ</span><span class="t-mood-name">上質</span><span class="t-mood-desc">細い字で、ゆっくり</span></button>
+    </div>
+    <p class="t-tip" id="moodNote"></p>
+
+    <div class="t-design" id="s-style">
+      <p class="t-sub" id="style-h">画面のデザイン <span class="t-opt">何度でも変えられます</span></p>
+      <div class="t-styles" id="style" role="radiogroup" aria-labelledby="style-h"></div>
+      <p class="t-tip t-style-note" id="styleNote" aria-live="polite"></p>
+    </div>
+
+    <div class="t-subject" id="s-subject" hidden>
+      <p class="t-sub" id="subject-h">主役の場所 <span class="t-opt">そのままでも大丈夫です</span></p>
+      <p class="t-tip" id="subject-say"></p>
+      <div class="t-pick" id="pick">
+        <canvas id="pickcv" aria-describedby="subject-say"></canvas>
+        <span class="t-pick-box" id="pickbox" aria-hidden="true"></span>
+      </div>
+      <button type="button" class="btn btn-line t-small-btn" id="pickreset">真ん中にもどす</button>
+    </div>
+  </section>
+
+  <div class="t-col t-col-b">
+    <section class="t-card" id="s-text" aria-labelledby="h-text">
+      <h2 class="t-h2" id="h-text"><span class="t-num" aria-hidden="true">4</span>文字を打ち替える</h2>
+      <p class="t-tip">打つとすぐ動画に入ります。空の欄は出ません。改行すると、動画でもそこで改行します。</p>
+      <div class="t-fields">
+        <label class="t-field"><span id="l-hook">最初に出る言葉</span><textarea id="hook" rows="1"></textarea></label>
+        <label class="t-field"><span id="l-title">名前</span><textarea id="title" rows="1"></textarea></label>
+        <label class="t-field"><span id="l-p1">日時</span><textarea id="p1" rows="1"></textarea></label>
+        <label class="t-field"><span id="l-p2">会場</span><textarea id="p2" rows="1"></textarea></label>
+        <label class="t-field"><span id="l-p3">料金</span><textarea id="p3" rows="1"></textarea></label>
+        <label class="t-field"><span id="l-name">主催の名前</span><textarea id="name" rows="1"></textarea></label>
+        <label class="t-field"><span id="l-cta">最後に出る呼びかけ</span><textarea id="cta" rows="1"></textarea></label>
+      </div>
+      <p class="t-tip" id="lenNote"></p>
+      <details class="t-more">
+        <summary>色を変える</summary>
+        <p class="t-tip">色は画像から自動で選んでいます。変えたいときだけ触ってください。</p>
+        <div class="t-colors">
+          <label><input type="color" id="c-bg">地の色</label>
+          <label><input type="color" id="c-ink">文字の色</label>
+          <label><input type="color" id="c-accent">目立たせる色</label>
+        </div>
+      </details>
+    </section>
+
+    <section class="t-card" id="s-save" aria-labelledby="h-save">
+      <h2 class="t-h2" id="h-save"><span class="t-num" aria-hidden="true">5</span>保存する</h2>
+      <p class="t-sub" id="fmt-h">形</p>
+      <div class="t-fmts" id="fmt" role="radiogroup" aria-labelledby="fmt-h">
+        <button type="button" role="radio" data-f="9:16" aria-checked="true"><span class="t-fmt-ico t-fmt-tall" aria-hidden="true"></span><span>縦長<small>リール・ストーリーズ</small></span></button>
+        <button type="button" role="radio" data-f="1:1" aria-checked="false"><span class="t-fmt-ico t-fmt-sq" aria-hidden="true"></span><span>正方形<small>ふつうの投稿</small></span></button>
+      </div>
+      <button type="button" class="btn btn-big t-save" id="save" disabled>動画を保存する</button>
+      <p class="t-status" id="status" role="status" aria-live="polite">画像を入れると保存できます。</p>
+      <p class="t-tip" id="soundNote">保存できる動画は音なしです。</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  <p>見本の店は架空です（チラシの催しだけは実在し、作った人が共同主催しています）。</p>
+  <p><a href="index.html#shelf">見本の動画を見る</a></p>
+  <p><a href="lib/fonts/README.md">書体とライセンスの表記</a></p>
+</footer>
+
+<button type="button" class="t-mini" id="mini" hidden aria-label="動画の所へもどる"><canvas id="minicv" width="108" height="192"></canvas></button>
+
+<script type="module" src="shelf/try.js"></script>
+</body>
+</html>

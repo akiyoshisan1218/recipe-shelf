@@ -1,0 +1,20 @@
+{
+  "type": "notice",
+  "style": "list",
+  "mood": "yasashii",
+  "image": "samples/m11_seitai.png",
+  "colors": { "bg": "#FDF8EB", "ink": "#224419", "accent": "#B8100D" },
+  "hook": "はじめての方へ",
+  "title": "オトアソブ整体院",
+  "points": [
+    { "label": "初回限定", "value": "3,980円" },
+    { "label": "", "value": "60分" }
+  ],
+  "name": "",
+  "cta": "予約優先",
+  "start": { "x": 0.161, "y": 0.579, "w": 0.405, "h": 0.313 },
+  "focus": [
+    { "x": 0.034, "y": 0.280, "w": 0.933, "h": 0.283 },
+    { "x": 0.532, "y": 0.589, "w": 0.323, "h": 0.212 }
+  ]
+}

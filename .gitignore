@@ -1,0 +1,21 @@
+# 依存（tools で npm ci すると入る）
+node_modules/
+
+# 書き出し・点検コマ（out/ の中は、見本12本の入力JSONだけ追跡する）
+/out/*
+!/out/m[0-9][0-9]_*.json
+
+# 棚を作り直す・点検するときの作業場所
+/shelf/_check/
+/shelf/_build/
+/shelf/.work/
+/shelf/media/.tmp-*/
+
+# OS・エディタの雑ファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/

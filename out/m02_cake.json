@@ -1,0 +1,45 @@
+{
+  "type": "product",
+  "style": "reveal",
+  "mood": "yasashii",
+  "image": "samples/m02_cake.png",
+  "colors": {
+    "bg": "#e5e1da",
+    "ink": "#4f3325",
+    "accent": "#a00e0f"
+  },
+  "hook": "新作",
+  "title": "いちごショート",
+  "points": [
+    {
+      "label": "",
+      "value": "580円"
+    },
+    {
+      "label": "",
+      "value": "土日限定"
+    }
+  ],
+  "name": "オトアソブ珈琲店",
+  "cta": "",
+  "subject": {
+    "x": 0.105,
+    "y": 0.286,
+    "w": 0.742,
+    "h": 0.521
+  },
+  "details": [
+    {
+      "x": 0.215,
+      "y": 0.677,
+      "w": 0.244,
+      "h": 0.117
+    },
+    {
+      "x": 0.4,
+      "y": 0.286,
+      "w": 0.278,
+      "h": 0.182
+    }
+  ]
+}
