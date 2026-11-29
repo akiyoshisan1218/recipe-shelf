@@ -142,27 +142,122 @@
   });
   if (!heroPick.length) document.querySelector('.swipe-hint')?.remove();
 
+  // ---------- 見本に無い画像で試した結果（shelf/media/tried.js。tools/build-tried.mjs が書く） ----------
+  const TRIED = Array.isArray(window.SHELF_TRIED) ? window.SHELF_TRIED : [];
+  const TV = window.SHELF_TRIED_VERSION ? `?v=${window.SHELF_TRIED_VERSION}` : '';
+  const tmedia = (name) => `shelf/media/tried/${name}${TV}`;
+  const INDUSTRIES = ['飲食', '物販', '美容・健康', '教える', '住まい・宿', '催し', '車・暮らし'];
+  // 3区分は点数から（8点以上／5〜7点／4点以下）。色だけで分けず、印と言葉でも出す
+  const verdict = (s) => (s >= 8 ? { key: 'ok', mark: '○', word: 'そのまま使える' } : s >= 5 ? { key: 'fix', mark: '△', word: '直せば使える' } : { key: 'ng', mark: '×', word: '使えない' });
+  const VIEW_WORD = [['a', '型'], ['b', '文字'], ['c', '主役'], ['d', '重なり'], ['e', '投稿']];
+  const triedCards = [];
+  const triedSec = $('tried');
+  if (triedSec && TRIED.length) {
+    triedSec.hidden = false;
+    // 数字は一覧から計算する（手で書かない）
+    const n = TRIED.length;
+    const avg = TRIED.reduce((a, t) => a + (Number(t.score) || 0), 0) / n;
+    const cnt = { ok: 0, fix: 0, ng: 0 };
+    for (const t of TRIED) cnt[verdict(t.score).key]++;
+    // 作ったAIの内訳（一覧から数える）
+    const nCodex = TRIED.filter((t) => String(t.ai).toLowerCase() === 'codex').length;
+    const nClaude = TRIED.filter((t) => String(t.ai).toLowerCase() === 'claude').length;
+    const who = [nCodex ? `${nCodex}本を別のAI（Codex）` : '', nClaude ? `${nClaude}本をClaude` : ''].filter(Boolean).join('、');
+    if (who) $('tried-who').textContent = `${n}本のうち、${who}が作りました。`;
+    const stats = $('tried-stats');
+    for (const [dt, dd] of [['試した本数', `${n}本`], ['平均', `${avg.toFixed(1)}点`], ['○ そのまま使える', `${cnt.ok}本`], ['△ 直せば使える', `${cnt.fix}本`], ['× 使えない', `${cnt.ng}本`]]) {
+      stats.appendChild(el('div', { class: 'stat' }, [el('dt', { text: dt }), el('dd', { text: dd })]));
+    }
+    const tgrid = $('tried-grid');
+    for (const t of TRIED) {
+      const v = verdict(t.score);
+      const video = el('video', { class: 'case-video', 'data-id': t.id, 'data-tried': '1', playsinline: '', muted: true, preload: 'none', 'aria-label': `${t.label}で試した動画。${t.condition}から作った` });
+      video.muted = true;
+      const sound = el('button', { class: 'sound', type: 'button', 'aria-label': '音つきで見る' }, [
+        el('span', { class: 'sound-ico', 'aria-hidden': 'true' }), el('span', { class: 'sound-txt', text: '音つきで見る' }),
+      ]);
+      const sc = t.scores || {};
+      const card = el('article', { class: 'card tcard', id: `tried-${t.id}`, 'data-industry': t.industry }, [
+        el('p', { class: 'genre', text: t.label }),
+        el('h3', { text: t.condition }),
+        el('p', { class: 'tmeta' }, [
+          t.aiWord ? el('span', { text: `作ったAI：${t.aiWord}` }) : null,
+          t.typeWord || t.design ? el('span', { text: `型：${[t.typeWord, t.design].filter(Boolean).join('・')}` }) : null,
+        ]),
+        el('div', { class: 'card-body' }, [
+          el('div', { class: 'given' }, [
+            el('p', { class: 'tag', text: 'わたした画像' }),
+            el('img', { class: 'given-img', src: tmedia(`${t.id}_input.jpg`), width: String(t.input?.w || 400), height: String(t.input?.h || 600), loading: 'lazy', decoding: 'async', alt: `わたした画像（${t.condition}）` }),
+            t.say ? el('p', { class: 'say', text: `「${t.say}」` }) : null,
+          ]),
+          el('div', { class: 'arrow', 'aria-hidden': 'true' }, [arrowSvg()]),
+          el('div', { class: 'made' }, [
+            el('p', { class: 'tag', text: 'できた動画' }),
+            el('div', { class: 'player' }, [video, sound]),
+          ]),
+        ]),
+        el('div', { class: `score v-${v.key}` }, [
+          el('p', { class: 'score-n' }, [el('strong', { text: String(t.score) }), el('span', { text: '点（10点満点）' })]),
+          el('p', { class: 'verdict' }, [el('span', { class: 'v-mark', 'aria-hidden': 'true', text: v.mark }), el('span', { text: v.word })]),
+        ]),
+        el('p', { class: 'views-line', text: VIEW_WORD.map(([k, w]) => `${w} ${Number(sc[k]) || 0}`).join('・') + '（各2点）' }),
+        el('dl', { class: 'gw' }, [
+          el('div', {}, [el('dt', { text: '良かった所' }), el('dd', { text: t.good || '—' })]),
+          el('div', {}, [el('dt', { text: '弱かった所' }), el('dd', { text: t.weak || '—' })]),
+        ]),
+      ]);
+      tgrid.appendChild(card);
+      triedCards.push({ t, card, video });
+    }
+  }
+  // 絞り込み（見本の段とは別に動く）
+  let tcurrent = 'all';
+  const tfilters = $('tried-filters');
+  const tcount = $('tried-count');
+  const tfbtns = !triedCards.length ? [] : [{ key: 'all', label: 'すべて' }, ...INDUSTRIES.filter((k) => TRIED.some((t) => t.industry === k)).map((k) => ({ key: k, label: k }))].map((g) => {
+    const b = el('button', { class: 'filter', type: 'button', 'data-industry': g.key, 'aria-pressed': String(g.key === 'all') }, [
+      el('span', { text: g.label }),
+      el('span', { class: 'filter-n', text: String(g.key === 'all' ? TRIED.length : TRIED.filter((t) => t.industry === g.key).length) }),
+    ]);
+    b.addEventListener('click', () => setTriedFilter(g.key));
+    tfilters.appendChild(b);
+    return b;
+  });
+  function setTriedFilter(key) {
+    tcurrent = key;
+    for (const b of tfbtns) b.setAttribute('aria-pressed', String(b.dataset.industry === key));
+    let n = 0;
+    for (const c of triedCards) {
+      const show = key === 'all' || c.t.industry === key;
+      c.card.hidden = !show;
+      if (show) n++;
+      else { if (c.video === owner) release(); unload(c.video); }
+    }
+    tcount.textContent = `${key === 'all' ? 'すべて' : key}の記録 ${n}本`;
+  }
+
   // ---------- 動画（近づいたら読む・画面の中だけ動かす・遠く離れたら手放す） ----------
-  const caseVideos = cards.map((c) => c.video);
+  const caseVideos = [...cards.map((c) => c.video), ...triedCards.map((c) => c.video)];
   const all = [...heroVideos, ...caseVideos];
   const visible = new Set();
   let owner = null; // 音つきで再生中の動画（1つだけ）
+  const fileOf = (v, suffix) => (v.dataset.tried ? tmedia(`${v.dataset.id}${suffix}`) : media(`${v.dataset.id}${suffix}`));
 
   // 無音の自動再生は軽い版（_hero.mp4・音なし約0.85MB）。音つきの版（2〜3MB）はタップしたときだけ読む
+  // 試した結果の段は軽い版を持たない: 近づいたらポスターだけ読み、タップで音つきの版を読む（自動再生しない）
   function load(v) {
     if (v.dataset.loaded) return;
-    const id = v.dataset.id;
-    v.poster = media(`${id}_poster.jpg`);
+    v.poster = fileOf(v, '_poster.jpg');
+    if (v.dataset.tried) { v.dataset.loaded = 'poster'; return; }
     v.preload = 'metadata';
-    v.src = media(`${id}_hero.mp4`);
+    v.src = fileOf(v, '_hero.mp4');
     v.dataset.loaded = 'light';
   }
   function loadFull(v) {
     if (v.dataset.loaded === 'full') return;
-    const id = v.dataset.id;
-    v.poster = media(`${id}_poster.jpg`);
+    v.poster = fileOf(v, '_poster.jpg');
     v.preload = 'auto';
-    v.src = media(`${id}.mp4`);
+    v.src = fileOf(v, '.mp4');
     v.dataset.loaded = 'full';
   }
   function unload(v) {
@@ -174,7 +269,7 @@
     delete v.dataset.loaded;
   }
   function playMuted(v) {
-    if (reduce || owner || !v.dataset.loaded) return;
+    if (reduce || owner || !v.dataset.loaded || v.dataset.tried) return;
     v.muted = true;
     const p = v.play();
     if (p && p.catch) p.catch(() => {});
@@ -255,6 +350,7 @@
     }
   }
   setFilter('all');
+  if (triedCards.length) setTriedFilter('all');
 
   // ---------- コピーの箱 ----------
   for (const btn of $$('[data-copy]')) {

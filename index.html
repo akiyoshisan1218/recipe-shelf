@@ -39,6 +39,33 @@
     <noscript><p class="small">見本の動画を見るには、JavaScript を有効にしてください。</p></noscript>
   </section>
 
+  <section class="tried wrap" id="tried" aria-labelledby="tried-h" hidden>
+    <h2 id="tried-h">見本に無い画像で試した結果</h2>
+    <p class="section-lead">上の見本は、きれいにできた例です。ここは、実際に試した記録です。<br>見本に無い画像を用意して、AIにレシピだけをわたして作らせました。<span id="tried-who"></span><br>うまくいかなかった所も、そのまま載せています。</p>
+    <dl class="tried-stats" id="tried-stats"></dl>
+    <div class="tried-notes">
+      <div class="note-block">
+        <h3>点数の付け方（10点満点）</h3>
+        <p>5つの見方を、それぞれ0〜2点で付けました。</p>
+        <ol class="views">
+          <li><strong>型</strong>　型の選び方が合っているか</li>
+          <li><strong>文字</strong>　文字が正しいか</li>
+          <li><strong>主役</strong>　主役が切れていないか</li>
+          <li><strong>重なり</strong>　重なりやはみ出しが無いか</li>
+          <li><strong>投稿</strong>　そのまま投稿できるか</li>
+        </ol>
+        <p class="small">8点以上は「そのまま使える」、5〜7点は「直せば使える」、4点以下は「使えない」としました。点数を付けたのもAIで、人が付けた評価ではありません。</p>
+      </div>
+      <div class="note-block">
+        <h3>この型で作れない画像</h3>
+        <p>人の顔が主役の写真や、風景だけの写真は対象外です。暗い写真は暗いまま出ます（型は写真を明るく直しません）。</p>
+      </div>
+    </div>
+    <div class="filters" id="tried-filters" role="group" aria-label="試した結果を業種でしぼりこむ"></div>
+    <p class="shelf-count" id="tried-count" aria-live="polite"></p>
+    <div class="grid" id="tried-grid"></div>
+  </section>
+
   <section class="try wrap" id="try" aria-labelledby="try-h">
     <div class="panel panel-key">
       <h2 id="try-h">自分の画像で、試してみる</h2>
@@ -118,6 +145,7 @@
 
 <script src="shelf/config.js"></script>
 <script src="shelf/media/manifest.js"></script>
+<script src="shelf/media/tried.js"></script>
 <script src="shelf/shelf.js"></script>
 </body>
 </html>
