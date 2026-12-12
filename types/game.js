@@ -1,5 +1,5 @@
 // どの画像でも → 携帯ゲーム機で遊んでいるレトロRPG（ドット絵RPG）の画面として見せる縦動画。長さは要点の数で決まる（0〜1個＝10.5秒・2個＝12.5秒・3個＝15秒）。
-// 9:16 は画面いっぱいの携帯ゲーム機の筐体（accent を元にした明るい1色・文字なし）。上に黒い縁の画面、下に十字キー・丸ボタン・細長いボタン・スピーカーの穴。
+// 9:16 は画面いっぱいの携帯ゲーム機の筐体（accent を元にした明るい1色・文字なし）。上に黒い縁の画面（四隅とも同じ丸み）、下に十字キー・ひし形に並べた丸ボタン4つ・水平の細長いボタン・丸い穴のスピーカー。特定の機種の形に寄せない。
 // ボタンは文字送り・カーソル・決定と同時に光る（操作の痕跡）。1:1 は筐体の縁と画面だけ。
 // 画面の中は、写真の形で組みを変えて使い切る:
 //   wide（横長の写真）: 写真が上で幅いっぱい、文字の窓が下
@@ -262,17 +262,18 @@ function drawBody(ctx, L, T, t) {
   ctx.fillStyle = L.body; ctx.fillRect(0, 0, w, h);
   // 成形の段（縁の少し内側に一段濃い線）
   ctx.strokeStyle = shade(L.body, -0.14); ctx.lineWidth = Math.max(2, u * 0.006);
-  rr(ctx, u * 0.016, u * 0.016, w - u * 0.032, h - u * 0.032, [u * 0.05, u * 0.05, L.tall ? u * 0.2 : u * 0.05, u * 0.05]); ctx.stroke();
-  // 画面の縁（右下だけ大きく丸い）
+  rr(ctx, u * 0.016, u * 0.016, w - u * 0.032, h - u * 0.032, u * 0.05); ctx.stroke();
+  // 画面の縁（四隅とも同じ丸み。特定の機種の形に寄せない）
   const b = L.bz;
-  ctx.fillStyle = shade(L.body, -0.25); rr(ctx, b.x, b.y + u * 0.008, b.w, b.h, [u * 0.03, u * 0.03, L.tall ? u * 0.12 : u * 0.03, u * 0.03]); ctx.fill();
-  ctx.fillStyle = '#262834'; rr(ctx, b.x, b.y, b.w, b.h, [u * 0.03, u * 0.03, L.tall ? u * 0.12 : u * 0.03, u * 0.03]); ctx.fill();
-  // ランプ（点いている。決定の瞬間だけ明るく）
+  ctx.fillStyle = shade(L.body, -0.25); rr(ctx, b.x, b.y + u * 0.008, b.w, b.h, u * 0.04); ctx.fill();
+  ctx.fillStyle = '#262834'; rr(ctx, b.x, b.y, b.w, b.h, u * 0.04); ctx.fill();
+  // ランプ（筐体の上・画面の下の真ん中。点いている。決定の瞬間だけ明るく）
   const lit = [T.tPress, T.tDecide, ...T.rows].some((a) => a && t >= a && t < a + 0.16);
-  const lr = Math.max(4, u * 0.008);
-  ctx.fillStyle = lit ? '#FF8A80' : '#E53935';
-  ctx.beginPath(); ctx.arc(b.x + L.bt * 0.5, b.y + b.h * 0.3, lr, 0, Math.PI * 2); ctx.fill();
   if (!L.tall) return;
+  const lr = Math.max(4, u * 0.009);
+  ctx.fillStyle = shade(L.body, -0.3); ctx.beginPath(); ctx.arc(w * 0.5, h * 0.728 + u * 0.004, lr * 1.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = lit ? '#D8FFD0' : '#5FD06A';
+  ctx.beginPath(); ctx.arc(w * 0.5, h * 0.728, lr, 0, Math.PI * 2); ctx.fill();
   // 十字キー
   const cx = w * 0.24, cy = h * 0.805, c = Math.round(w * 0.078);
   const press = (list, len = 0.16) => list.some((a) => a && t >= a && t < a + len);
@@ -288,27 +289,31 @@ function drawBody(ctx, L, T, t) {
   const arm = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }[dir];
   if (arm) { ctx.fillStyle = L.hi; ctx.beginPath(); ctx.roundRect(cx - c / 2 + arm[0] * c + c * 0.12, cy - c / 2 + arm[1] * c + c * 0.12, c * 0.76, c * 0.76, c * 0.12); ctx.fill(); }
   ctx.fillStyle = '#3A3C48'; ctx.beginPath(); ctx.arc(cx, cy, c * 0.28, 0, Math.PI * 2); ctx.fill();
-  // 丸ボタン2つ（右上が決定）
+  // 丸ボタン4つをひし形に（右が決定）
   const btn = (x, y, col, on) => {
-    const r = w * 0.068, d = on ? u * 0.008 : 0;
+    const r = w * 0.047, d = on ? u * 0.008 : 0;
     ctx.fillStyle = shade(L.body, -0.3); ctx.beginPath(); ctx.arc(x, y + u * 0.01, r, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = on ? shade(col, 0.35) : col; ctx.beginPath(); ctx.arc(x, y + d, r, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(x - r * 0.3, y + d - r * 0.38, r * 0.32, r * 0.18, -0.5, 0, Math.PI * 2); ctx.fill();
   };
-  btn(w * 0.86, h * 0.775, L.btnA, press([T.tPress, ...T.rows.map((r, k) => (k < T.np ? r - 0.06 : null)), T.tDecide]));
-  btn(w * 0.69, h * 0.83, L.btnB, false);
-  // 細長いボタン2つ（下12%はボタンだけ）
-  for (const x of [0.4, 0.56]) {
-    ctx.save(); ctx.translate(w * x, h * 0.915); ctx.rotate(-0.42);
+  const bx = w * 0.775, by = h * 0.805, bo = w * 0.088;
+  btn(bx, by - bo, L.btnB, false);
+  btn(bx - bo, by, L.btnB, false);
+  btn(bx, by + bo, L.btnB, false);
+  btn(bx + bo, by, L.btnA, press([T.tPress, ...T.rows.map((r, k) => (k < T.np ? r - 0.06 : null)), T.tDecide]));
+  // 細長いボタン2つ（水平に並べる。下12%はボタンだけ）
+  for (const x of [0.42, 0.58]) {
+    ctx.save(); ctx.translate(w * x, h * 0.925);
     ctx.fillStyle = shade(L.body, -0.3); ctx.beginPath(); ctx.roundRect(-w * 0.055, -u * 0.012 + u * 0.006, w * 0.11, u * 0.024, u * 0.012); ctx.fill();
     ctx.fillStyle = '#34363F'; ctx.beginPath(); ctx.roundRect(-w * 0.055, -u * 0.012, w * 0.11, u * 0.024, u * 0.012); ctx.fill();
     ctx.restore();
   }
-  // スピーカーの穴（斜めの溝）
-  ctx.save(); ctx.translate(w * 0.84, h * 0.93); ctx.rotate(-0.55);
+  // スピーカーの穴（丸い穴を千鳥に並べる。斜めの溝にしない）
   ctx.fillStyle = shade(L.body, -0.32);
-  for (let i = -2; i <= 3; i++) { ctx.beginPath(); ctx.roundRect(i * u * 0.03 - u * 0.007, -u * 0.06, u * 0.014, u * 0.12, u * 0.007); ctx.fill(); }
-  ctx.restore();
+  const sr = u * 0.0085, sp = u * 0.034;
+  for (let j = 0; j < 3; j++) for (let i = 0; i < (j % 2 ? 3 : 4); i++) {
+    ctx.beginPath(); ctx.arc(w * 0.17 + (i - (j % 2 ? 1 : 1.5)) * sp, h * 0.928 + (j - 1) * sp * 0.8, sr, 0, Math.PI * 2); ctx.fill();
+  }
 }
 
 // ---------- 中身 ----------

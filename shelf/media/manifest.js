@@ -1,6 +1,6 @@
 // tools/build-shelf.mjs が書く。手で直さない
 window.SHELF_MEDIA = {
-  "version": "202611290941",
+  "version": "202612121552",
   "groups": [
     {
       "key": "food",
@@ -251,9 +251,9 @@ window.SHELF_MEDIA = {
       "style": "",
       "kind": "notice",
       "duration": 15,
-      "bytes": 2728303,
-      "heroBytes": 828999,
-      "posterBytes": 98375,
+      "bytes": 2703451,
+      "heroBytes": 820243,
+      "posterBytes": 97816,
       "inputBytes": 144135,
       "input": {
         "w": 600,
